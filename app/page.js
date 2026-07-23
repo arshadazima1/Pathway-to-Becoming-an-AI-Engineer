@@ -17,6 +17,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Slider } from '@/components/ui/slider'
 import { toast, Toaster } from 'sonner'
+import { BrandMark, BrandLogo } from '@/components/brand'
 
 const HERO_IMAGES = [
   'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1800&q=85&auto=format&fit=crop',
@@ -47,13 +48,11 @@ function Nav({ onCTA }) {
   return (
     <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? 'glass shadow-sm' : 'bg-transparent'}`}>
       <div className="container flex items-center justify-between h-16 md:h-20">
-        <a href="#top" className="flex items-center gap-2 group">
-          <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/20 group-hover:scale-105 transition">
-            <Leaf className="h-5 w-5 text-white" strokeWidth={2.5} />
-          </div>
+        <a href="#top" className="flex items-center gap-2.5 group">
+          <BrandMark className="h-10 w-10 group-hover:scale-105 transition drop-shadow-sm" />
           <div className="leading-tight">
-            <div className="font-serif text-xl font-bold tracking-tight">Balanced Meal</div>
-            <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground -mt-0.5">DFW · Since 2025</div>
+            <div className="font-serif text-xl font-semibold tracking-tight text-olive-deep"><span className="italic">b</span>alanced <span className="italic">meal</span></div>
+            <div className="text-[9px] uppercase tracking-[0.28em] text-olive/70 -mt-0.5">Right Fuel For The Body</div>
           </div>
         </a>
         <nav className="hidden lg:flex items-center gap-8 text-sm font-medium">
@@ -99,26 +98,26 @@ function Hero({ onCTA, onMenu }) {
     return () => clearInterval(t)
   }, [])
   return (
-    <section id="top" className="relative min-h-screen overflow-hidden bg-[#0F172A]">
+    <section id="top" className="relative min-h-screen overflow-hidden bg-olive-deep">
       <AnimatePresence>
         <motion.div key={idx} initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.6, ease: 'easeOut' }} className="absolute inset-0">
           <img src={HERO_IMAGES[idx]} alt="" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/40 to-black/60" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-transparent to-transparent" />
+          <div className="absolute inset-0" style={{background:'linear-gradient(to top, #1f2919, transparent, transparent)'}} />
         </motion.div>
       </AnimatePresence>
 
       <div className="relative container pt-32 pb-24 md:pt-40 md:pb-32 min-h-screen flex flex-col justify-center">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }} className="max-w-3xl">
           <div className="inline-flex items-center gap-2 glass-dark rounded-full px-4 py-1.5 mb-6 text-white/90 text-xs font-medium tracking-wider">
-            <Sparkles className="h-3.5 w-3.5 text-accent" /> NEW MENU EVERY WEEK · DELIVERED TO YOUR DOOR
+            <Sparkles className="h-3.5 w-3.5" style={{color:'#dde8b9'}} /> RIGHT FUEL FOR THE BODY · DELIVERED WEEKLY IN DFW
           </div>
           <h1 className="text-white font-serif text-5xl md:text-7xl lg:text-8xl font-semibold leading-[0.95] tracking-tight text-balance">
             Healthy Meals
             <br/>
             Delivered Across
             <br/>
-            <span className="italic bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">Dallas-Fort Worth</span>
+            <span className="italic" style={{background:'linear-gradient(90deg,#dde8b9,#efe3c8,#dde8b9)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>Dallas-Fort Worth</span>
           </h1>
           <p className="mt-6 text-lg md:text-xl text-white/80 max-w-2xl leading-relaxed">
             Chef-crafted meals designed for busy professionals, fitness enthusiasts, and families who want nutritious food — without the hassle. High protein. Macro-friendly. Zero preservatives.
@@ -133,21 +132,21 @@ function Hero({ onCTA, onMenu }) {
           </div>
 
           <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4 text-white/70 text-sm">
-            <div className="flex items-center gap-2"><Check className="h-4 w-4 text-accent" /> Delivered fresh weekly</div>
-            <div className="flex items-center gap-2"><Check className="h-4 w-4 text-accent" /> No preservatives</div>
-            <div className="flex items-center gap-2"><Check className="h-4 w-4 text-accent" /> Pause or cancel anytime</div>
+            <div className="flex items-center gap-2"><Check className="h-4 w-4" style={{color:'#dde8b9'}} /> Delivered fresh weekly</div>
+            <div className="flex items-center gap-2"><Check className="h-4 w-4" style={{color:'#dde8b9'}} /> No preservatives</div>
+            <div className="flex items-center gap-2"><Check className="h-4 w-4" style={{color:'#dde8b9'}} /> Pause or cancel anytime</div>
           </div>
         </motion.div>
 
         {/* Floating stat cards */}
         <div className="absolute right-6 md:right-16 top-1/2 -translate-y-1/2 hidden xl:flex flex-col gap-4">
           <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6 }} className="glass-dark rounded-2xl p-4 text-white w-56 animate-float">
-            <div className="flex items-center gap-2 mb-1"><Dumbbell className="h-4 w-4 text-primary" /><span className="text-xs uppercase tracking-wider text-white/60">This Week</span></div>
+            <div className="flex items-center gap-2 mb-1"><Dumbbell className="h-4 w-4" style={{color:'#dde8b9'}} /><span className="text-xs uppercase tracking-wider text-white/60">This Week</span></div>
             <div className="font-serif text-2xl font-semibold">4,200+ meals</div>
             <div className="text-xs text-white/60">delivered across DFW</div>
           </motion.div>
           <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.8 }} className="glass-dark rounded-2xl p-4 text-white w-56 animate-float" style={{ animationDelay: '2s' }}>
-            <div className="flex items-center gap-2 mb-1"><Star className="h-4 w-4 text-accent fill-accent" /><span className="text-xs uppercase tracking-wider text-white/60">Customer Rating</span></div>
+            <div className="flex items-center gap-2 mb-1"><Star className="h-4 w-4" style={{color:'#efe3c8',fill:'#efe3c8'}} /><span className="text-xs uppercase tracking-wider text-white/60">Customer Rating</span></div>
             <div className="font-serif text-2xl font-semibold">4.9 / 5.0</div>
             <div className="text-xs text-white/60">1,200+ verified reviews</div>
           </motion.div>
@@ -262,15 +261,15 @@ function MenuSection({ meals, onSubscribe }) {
 
 function PlansSection({ plans, onSubscribe }) {
   return (
-    <section id="plans" className="py-24 md:py-32 bg-[#0F172A] text-white relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(34,197,94,0.15),transparent_50%),radial-gradient(circle_at_80%_80%,rgba(132,204,22,0.1),transparent_50%)]" />
+    <section id="plans" className="py-24 md:py-32 bg-olive-deep text-white relative overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(83,108,64,0.35),transparent_50%),radial-gradient(circle_at_80%_80%,rgba(221,232,185,0.12),transparent_50%)]" />
       <div className="container relative">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent mb-3">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest mb-3" style={{color:'#dde8b9'}}>
             <Zap className="h-3.5 w-3.5" /> Weekly Subscription Plans
           </div>
           <h2 className="font-serif text-4xl md:text-6xl font-semibold leading-tight tracking-tight text-balance text-white">
-            Pick your plan. <span className="italic text-primary">Skip the guesswork.</span>
+            Pick your plan. <span className="italic" style={{color:'#dde8b9'}}>Skip the guesswork.</span>
           </h2>
           <p className="mt-4 text-white/70 text-lg">Pause, skip, or upgrade any week. The more meals you get, the less you pay per meal.</p>
         </div>
@@ -280,9 +279,9 @@ function PlansSection({ plans, onSubscribe }) {
             const featured = p.tag === 'Popular'
             return (
               <motion.div key={p.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i*0.08 }}>
-                <div className={`relative rounded-3xl p-7 h-full flex flex-col ${featured ? 'bg-gradient-to-br from-primary to-accent text-white shadow-2xl shadow-primary/40 scale-[1.03]' : 'glass-dark text-white'}`}>
+                <div className={`relative rounded-3xl p-7 h-full flex flex-col ${featured ? 'text-white shadow-2xl scale-[1.03]' : 'glass-dark text-white'}`} style={featured ? {background:'linear-gradient(135deg,#6f8a52,#536c40 55%,#3d5230)',boxShadow:'0 25px 50px -12px rgba(83,108,64,0.5)'} : undefined}>
                   {featured && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-foreground text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full shadow">Most Popular</div>
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full shadow" style={{background:'#efe3c8',color:'#3d5230'}}>Most Popular</div>
                   )}
                   <div className="text-xs font-semibold uppercase tracking-widest opacity-80 mb-2">{p.tag}</div>
                   <div className="font-serif text-5xl font-semibold mb-1">{p.meals}</div>
@@ -326,7 +325,7 @@ function HowSection() {
         <div className="text-center max-w-2xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary mb-3"><Sparkles className="h-3.5 w-3.5" /> How It Works</div>
           <h2 className="font-serif text-4xl md:text-6xl font-semibold leading-tight tracking-tight text-balance">
-            Healthy Eating <span className="italic text-primary">Made Simple</span>.
+            Right Fuel. <span className="italic text-primary">Zero Hassle.</span>
           </h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -433,26 +432,26 @@ function MacroCalculator({ onSubscribe }) {
           <div className="relative">
             <AnimatePresence mode="wait">
               {result ? (
-                <motion.div key="res" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="rounded-3xl bg-[#0F172A] text-white p-8 md:p-10 shadow-2xl">
-                  <div className="text-xs uppercase tracking-widest text-accent mb-2">Your daily targets</div>
+                <motion.div key="res" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="rounded-3xl bg-olive-deep text-white p-8 md:p-10 shadow-2xl">
+                  <div className="text-xs uppercase tracking-widest mb-2" style={{color:'#dde8b9'}}>Your daily targets</div>
                   <div className="flex items-baseline gap-2 mb-6">
                     <span className="font-serif text-6xl md:text-7xl font-semibold">{result.calories}</span>
                     <span className="text-white/60">kcal / day</span>
                   </div>
                   <div className="grid grid-cols-3 gap-3 mb-8">
                     {[
-                      { l:'Protein', v: result.protein+'g', c:'from-primary to-accent' },
-                      { l:'Carbs', v: result.carbs+'g', c:'from-orange-400 to-amber-500' },
-                      { l:'Fat', v: result.fat+'g', c:'from-blue-400 to-indigo-500' },
+                      { l:'Protein', v: result.protein+'g', c:'linear-gradient(90deg,#dde8b9,#6f8a52)' },
+                      { l:'Carbs', v: result.carbs+'g', c:'linear-gradient(90deg,#efe3c8,#b09f91)' },
+                      { l:'Fat', v: result.fat+'g', c:'linear-gradient(90deg,#a9746e,#8a5a55)' },
                     ].map(m => (
                       <div key={m.l} className="rounded-2xl bg-white/5 p-4">
-                        <div className={`h-1 w-8 rounded-full bg-gradient-to-r ${m.c} mb-3`} />
+                        <div className="h-1 w-8 rounded-full mb-3" style={{background: m.c}} />
                         <div className="font-serif text-2xl font-semibold">{m.v}</div>
                         <div className="text-xs text-white/60 uppercase tracking-wider">{m.l}</div>
                       </div>
                     ))}
                   </div>
-                  <div className="rounded-2xl bg-gradient-to-br from-primary to-accent p-6 text-white">
+                  <div className="rounded-2xl p-6 text-white" style={{background:'linear-gradient(135deg,#6f8a52,#536c40,#3d5230)'}}>
                     <div className="text-xs uppercase tracking-widest opacity-80 mb-1">Recommended plan</div>
                     <div className="flex items-center justify-between">
                       <div>
@@ -468,7 +467,7 @@ function MacroCalculator({ onSubscribe }) {
               ) : (
                 <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="aspect-[4/5] rounded-3xl overflow-hidden relative">
                   <img src="https://images.unsplash.com/photo-1543352632-5a4b24e4d2a6?w=1200&q=85&auto=format&fit=crop" alt="" className="w-full h-full object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-tr from-[#0F172A]/70 to-transparent" />
+                  <div className="absolute inset-0" style={{background:'linear-gradient(to top right, rgba(31,41,25,0.75), transparent)'}} />
                   <div className="absolute bottom-8 left-8 right-8 text-white">
                     <div className="font-serif text-3xl font-semibold mb-2">Precision nutrition.</div>
                     <div className="text-white/80">Fill in your details and we'll match a plan to your body and goal in seconds.</div>
@@ -529,19 +528,19 @@ function DeliveryMap() {
 function Testimonials() {
   return (
     <section className="py-24 md:py-32 bg-[#0F172A] text-white relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(34,197,94,0.15),transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(83,108,64,0.28),transparent_60%)]" />
       <div className="container relative">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent mb-3"><Heart className="h-3.5 w-3.5" /> Loved Across DFW</div>
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest mb-3" style={{color:'#dde8b9'}}><Heart className="h-3.5 w-3.5" /> Loved Across DFW</div>
             <h2 className="font-serif text-4xl md:text-6xl font-semibold leading-tight tracking-tight text-balance">
-              Real results. <span className="italic text-primary">Real people.</span>
+              Real results. <span className="italic" style={{color:'#dde8b9'}}>Real people.</span>
             </h2>
           </div>
           <div className="flex items-center gap-6">
             <div>
               <div className="flex items-center gap-1 mb-1">
-                {[...Array(5)].map((_,i) => <Star key={i} className="h-5 w-5 fill-accent text-accent" />)}
+                {[...Array(5)].map((_,i) => <Star key={i} className="h-5 w-5" style={{color:'#efe3c8',fill:'#efe3c8'}} />)}
               </div>
               <div className="text-sm text-white/70">4.9 average · 1,200+ reviews</div>
             </div>
@@ -553,7 +552,7 @@ function Testimonials() {
             <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i*0.1 }}>
               <div className="glass-dark rounded-3xl p-6 h-full flex flex-col">
                 <div className="flex items-center gap-1 mb-4">
-                  {[...Array(t.rating)].map((_,i) => <Star key={i} className="h-4 w-4 fill-accent text-accent" />)}
+                  {[...Array(t.rating)].map((_,i) => <Star key={i} className="h-4 w-4" style={{color:'#efe3c8',fill:'#efe3c8'}} />)}
                 </div>
                 <p className="text-white/90 leading-relaxed mb-6 flex-1">"{t.quote}"</p>
                 <div className="flex items-center gap-3">
@@ -576,13 +575,13 @@ function FinalCTA({ onCTA }) {
   return (
     <section className="py-24 md:py-32 bg-background">
       <div className="container">
-        <div className="relative rounded-[2rem] overflow-hidden p-10 md:p-20 bg-gradient-to-br from-primary via-primary to-accent text-white">
+        <div className="relative rounded-[2rem] overflow-hidden p-10 md:p-20 text-white" style={{background:'linear-gradient(135deg,#6f8a52,#536c40 50%,#3d5230)'}}>
           <div className="absolute inset-0 opacity-30 mix-blend-overlay">
             <img src="https://images.pexels.com/photos/1591226/pexels-photo-1591226.jpeg?w=1800&q=85" alt="" className="w-full h-full object-cover" />
           </div>
           <div className="relative max-w-2xl">
             <h2 className="font-serif text-4xl md:text-6xl font-semibold leading-tight tracking-tight text-balance mb-5">
-              Healthy eating,<br/><span className="italic">made simple.</span>
+              Right fuel,<br/><span className="italic">right on time.</span>
             </h2>
             <p className="text-white/90 text-lg mb-8">Join thousands of DFW residents eating better without lifting a spatula. Your first week ships in 3 days.</p>
             <div className="flex flex-wrap gap-3">
@@ -606,11 +605,14 @@ function Footer() {
       <div className="container">
         <div className="grid md:grid-cols-4 gap-10 mb-12">
           <div className="md:col-span-2">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center"><Leaf className="h-5 w-5 text-white" /></div>
-              <div className="font-serif text-xl font-semibold text-white">Balanced Meal</div>
+            <div className="flex items-center gap-2.5 mb-4">
+              <BrandMark className="h-10 w-10" />
+              <div className="leading-none">
+                <div className="font-serif text-xl font-semibold text-cream"><span className="italic">b</span>alanced <span className="italic">meal</span></div>
+                <div className="text-[9px] uppercase tracking-[0.28em] text-cream/60 mt-1">Right Fuel For The Body</div>
+              </div>
             </div>
-            <p className="text-sm max-w-md leading-relaxed">Chef-crafted healthy meals delivered weekly across Dallas-Fort Worth. High protein. Macro friendly. No preservatives. Made with love in Texas.</p>
+            <p className="text-sm max-w-md leading-relaxed">Chef-crafted, macro-balanced meals delivered fresh across Dallas-Fort Worth. Real ingredients. Real cooking. Right on time. Made with love in Texas.</p>
             <div className="flex gap-3 mt-6">
               <a href="#" className="h-9 w-9 rounded-full glass-dark flex items-center justify-center hover:bg-primary transition"><Instagram className="h-4 w-4" /></a>
             </div>
@@ -673,7 +675,7 @@ function SubscribeDialog({ open, onOpenChange, initialPlan, initialMeal }) {
       <DialogContent className="sm:max-w-[520px] p-0 overflow-hidden rounded-3xl">
         {!submitted ? (
           <>
-            <div className="relative h-32 bg-gradient-to-br from-primary to-accent">
+            <div className="relative h-32" style={{background:'linear-gradient(135deg,#6f8a52,#536c40,#3d5230)'}}>
               <div className="absolute inset-0 opacity-30"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&q=80" className="w-full h-full object-cover" alt=""/></div>
               <div className="absolute bottom-4 left-6 right-6 text-white">
                 <div className="text-xs uppercase tracking-widest opacity-90">Step {step} of 2</div>

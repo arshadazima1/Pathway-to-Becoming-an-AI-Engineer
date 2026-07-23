@@ -12,6 +12,7 @@ import { Label } from '@/components/ui/label'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { toast, Toaster } from 'sonner'
+import { BrandMark } from '@/components/brand'
 
 function SignIn({ onDone }) {
   const [step, setStep] = useState(1)
@@ -44,11 +45,11 @@ function SignIn({ onDone }) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary/10 via-background to-accent/10 flex items-center justify-center px-4">
+    <div className="min-h-screen flex items-center justify-center px-4" style={{background:'linear-gradient(135deg,#faf7ec,#efe3c8 50%,#dde8b9)'}}>
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="inline-flex h-14 w-14 rounded-2xl bg-gradient-to-br from-primary to-accent items-center justify-center mb-4 shadow-2xl shadow-primary/30"><Leaf className="h-7 w-7 text-white" /></div>
-          <h1 className="font-serif text-3xl font-semibold">Welcome back</h1>
+          <div className="inline-flex h-16 w-16 rounded-2xl bg-white items-center justify-center mb-4 shadow-xl"><BrandMark className="h-10 w-10" /></div>
+          <h1 className="font-serif text-3xl font-semibold text-olive-deep">Welcome back</h1>
           <p className="text-muted-foreground text-sm">Sign in to manage your subscription</p>
         </div>
 
@@ -119,9 +120,12 @@ function CustomerDashboard({ user, orders, refresh, onLogout }) {
     <div className="min-h-screen bg-background">
       <header className="border-b bg-white sticky top-0 z-40">
         <div className="container flex items-center justify-between h-16">
-          <a href="/dashboard" className="flex items-center gap-2">
-            <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center"><Leaf className="h-5 w-5 text-white" /></div>
-            <div className="font-serif text-lg font-semibold">Balanced Meal</div>
+          <a href="/dashboard" className="flex items-center gap-2.5">
+            <BrandMark className="h-9 w-9" />
+            <div className="leading-none">
+              <div className="font-serif text-lg font-semibold text-olive-deep"><span className="italic">b</span>alanced <span className="italic">meal</span></div>
+              <div className="text-[9px] uppercase tracking-[0.28em] text-olive/70 mt-0.5">Right Fuel For The Body</div>
+            </div>
           </a>
           <div className="flex items-center gap-3">
             <a href="/" className="text-sm text-muted-foreground hover:text-foreground hidden sm:inline">Home</a>
@@ -137,7 +141,7 @@ function CustomerDashboard({ user, orders, refresh, onLogout }) {
         </div>
 
         <div className="grid lg:grid-cols-3 gap-6">
-          <Card className="lg:col-span-2 border-0 rounded-3xl overflow-hidden bg-gradient-to-br from-primary to-accent text-white">
+          <Card className="lg:col-span-2 border-0 rounded-3xl overflow-hidden text-white" style={{background:'linear-gradient(135deg,#6f8a52,#536c40 55%,#3d5230)'}}>
             <CardContent className="p-8">
               <div className="flex items-start justify-between mb-6">
                 <div>

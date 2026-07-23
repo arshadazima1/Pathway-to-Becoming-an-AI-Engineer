@@ -4,72 +4,95 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 220 39% 11%;
+    /* Balanced Meal brand tokens (HSL) */
+    --background: 45 45% 96%;        /* soft cream #faf7ec */
+    --foreground: 95 24% 13%;        /* deep olive-black */
     --card: 0 0% 100%;
-    --card-foreground: 220 39% 11%;
+    --card-foreground: 95 24% 13%;
     --popover: 0 0% 100%;
-    --popover-foreground: 220 39% 11%;
-    --primary: 142 71% 45%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 220 39% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 82 78% 45%;
-    --accent-foreground: 220 39% 11%;
-    --destructive: 0 84% 60%;
+    --popover-foreground: 95 24% 13%;
+    --primary: 93 26% 34%;           /* #536c40 olive */
+    --primary-foreground: 60 56% 96%;
+    --secondary: 74 45% 88%;         /* mint sage #dde8b9 */
+    --secondary-foreground: 95 24% 13%;
+    --muted: 60 20% 92%;
+    --muted-foreground: 95 10% 40%;
+    --accent: 5 25% 55%;             /* terracotta #a9746e */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 65% 55%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 142 71% 45%;
-    --radius: 0.75rem;
-    --chart-1: 142 71% 45%;
-    --chart-2: 82 78% 45%;
-    --chart-3: 222 47% 11%;
-    --chart-4: 24 95% 53%;
-    --chart-5: 217 91% 60%;
+    --border: 60 15% 87%;
+    --input: 60 15% 87%;
+    --ring: 93 26% 34%;
+    --radius: 1rem;
+    --chart-1: 93 26% 34%;
+    --chart-2: 74 45% 78%;
+    --chart-3: 5 25% 55%;
+    --chart-4: 42 59% 76%;
+    --chart-5: 30 15% 63%;
+
+    /* Named brand palette (raw HEX vars) */
+    --olive: #536c40;
+    --olive-dark: #3d5230;
+    --olive-deep: #1f2919;
+    --sage: #c2c1a5;
+    --mint: #dde8b9;
+    --cream: #efe3c8;
+    --cream-light: #f5f5dc;
+    --cream-soft: #faf7ec;
+    --taupe: #b09f91;
+    --terracotta: #a9746e;
+    --terracotta-dark: #8a5a55;
   }
 
-  * {
-    @apply border-border;
-  }
+  * { @apply border-border; }
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-inter), system-ui, sans-serif;
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
   }
   h1, h2, h3, h4 {
-    font-family: var(--font-playfair), Georgia, serif;
+    font-family: var(--font-fraunces), Georgia, serif;
     letter-spacing: -0.02em;
+    font-variation-settings: 'SOFT' 100, 'opsz' 144;
   }
 }
 
 @layer utilities {
+  .bg-cream { background-color: var(--cream); }
+  .bg-cream-light { background-color: var(--cream-light); }
+  .bg-cream-soft { background-color: var(--cream-soft); }
+  .bg-olive { background-color: var(--olive); }
+  .bg-olive-dark { background-color: var(--olive-dark); }
+  .bg-olive-deep { background-color: var(--olive-deep); }
+  .bg-sage { background-color: var(--sage); }
+  .bg-mint { background-color: var(--mint); }
+  .bg-taupe { background-color: var(--taupe); }
+  .bg-terracotta { background-color: var(--terracotta); }
+  .text-olive { color: var(--olive); }
+  .text-olive-deep { color: var(--olive-deep); }
+  .text-terracotta { color: var(--terracotta); }
+  .text-cream { color: var(--cream); }
+  .border-olive { border-color: var(--olive); }
+  .border-cream { border-color: var(--cream); }
+
   .glass {
-    background: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 253, 245, 0.72);
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(83, 108, 64, 0.12);
   }
   .glass-dark {
-    background: rgba(15, 23, 42, 0.6);
+    background: rgba(31, 41, 25, 0.55);
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(239, 227, 200, 0.15);
   }
-  .text-balance {
-    text-wrap: balance;
-  }
-  .grain::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
-    pointer-events: none;
-    mix-blend-mode: overlay;
-  }
+  .text-balance { text-wrap: balance; }
   .scroll-fade {
     mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  }
+  .noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
   }
 }
 
@@ -77,14 +100,10 @@
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
-.animate-marquee {
-  animation: marquee 40s linear infinite;
-}
+.animate-marquee { animation: marquee 45s linear infinite; }
 
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
 }
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
+.animate-float { animation: float 6s ease-in-out infinite; }

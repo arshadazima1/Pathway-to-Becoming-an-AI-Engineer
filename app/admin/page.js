@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import {
-  Leaf, Upload, LogOut, Sparkles, Users, DollarSign, Utensils,
+import { Leaf, Upload, LogOut, Sparkles, Users, DollarSign, Utensils,
   ImageIcon, Loader2, CheckCircle2, RefreshCw, Download, ArrowLeft
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -14,6 +13,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Badge } from '@/components/ui/badge'
 import { Switch } from '@/components/ui/switch'
 import { toast, Toaster } from 'sonner'
+import { BrandMark } from '@/components/brand'
 
 function LoginScreen({ onLogin }) {
   const [password, setPassword] = useState('')
@@ -32,19 +32,19 @@ function LoginScreen({ onLogin }) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0F172A] via-[#0F172A] to-[#1e3a2b] flex items-center justify-center px-4">
+    <div className="min-h-screen flex items-center justify-center px-4" style={{background:'linear-gradient(135deg,#1f2919,#2a3b1e 50%,#3d5230)'}}>
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="inline-flex h-14 w-14 rounded-2xl bg-gradient-to-br from-primary to-accent items-center justify-center mb-4 shadow-2xl shadow-primary/30">
-            <Leaf className="h-7 w-7 text-white" />
+          <div className="inline-flex h-16 w-16 rounded-2xl items-center justify-center mb-4 shadow-2xl" style={{background:'#faf7ec'}}>
+            <BrandMark className="h-10 w-10" />
           </div>
-          <h1 className="font-serif text-3xl font-semibold text-white mb-1">Balanced Meal</h1>
-          <p className="text-white/60 text-sm">Admin Console · DFW Operations</p>
+          <h1 className="font-serif text-3xl font-semibold text-white mb-1"><span className="italic">b</span>alanced <span className="italic">meal</span></h1>
+          <p className="text-white/60 text-[10px] uppercase tracking-[0.28em]">Admin Console · DFW Operations</p>
         </div>
         <form onSubmit={submit} className="glass-dark rounded-3xl p-8 space-y-4">
           <div>
             <Label className="text-white/80">Admin Password</Label>
-            <Input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Enter password" autoFocus className="mt-2 h-12 rounded-xl bg-white/5 border-white/20 text-white placeholder:text-white/40" />
+            <Input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Enter password" autoFocus className="mt-2 h-12 rounded-xl bg-white/10 border-white/20 text-white placeholder:text-white/50 focus-visible:ring-white/40" />
           </div>
           <Button type="submit" disabled={loading || !password} className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 font-semibold">
             {loading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
@@ -237,11 +237,11 @@ function Dashboard({ onLogout }) {
     <div className="min-h-screen bg-background">
       <header className="border-b bg-white sticky top-0 z-40">
         <div className="container flex items-center justify-between h-16">
-          <a href="/admin" className="flex items-center gap-2">
-            <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center"><Leaf className="h-5 w-5 text-white" /></div>
+          <a href="/admin" className="flex items-center gap-2.5">
+            <BrandMark className="h-9 w-9" />
             <div>
-              <div className="font-serif text-lg font-semibold">Balanced Meal Admin</div>
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">DFW Operations</div>
+              <div className="font-serif text-lg font-semibold"><span className="italic">b</span>alanced <span className="italic">meal</span> · Admin</div>
+              <div className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Right Fuel For The Body</div>
             </div>
           </a>
           <div className="flex items-center gap-2">
