@@ -966,7 +966,7 @@ function Footer() {
           </div>
         </div>
         <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-white/50">
-          <div>&copy; {new Date().getFullYear()} Balanced Meal · Dallas-Fort Worth, Texas.</div>
+          <div>&copy; {new Date().getFullYear()} Balanced Meal &middot; Dallas-Fort Worth, Texas.</div>
           <div className="flex gap-5"><a className="hover:text-white" href="#">Privacy</a><a className="hover:text-white" href="#">Terms</a><a className="hover:text-white" href="#faq">FAQ</a></div>
         </div>
       </div>

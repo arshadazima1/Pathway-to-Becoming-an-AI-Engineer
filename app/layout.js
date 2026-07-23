@@ -2,18 +2,8 @@ import './globals.css'
 import { Providers } from './providers'
 import { DM_Sans, Fraunces } from 'next/font/google'
 
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  variable: '--font-dm-sans',
-  display: 'swap',
-  weight: ['400','500','600','700']
-})
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  variable: '--font-fraunces',
-  display: 'swap',
-  axes: ['SOFT','opsz']
-})
+const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans', display: 'swap', weight: ['400','500','600','700'] })
+const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', display: 'swap', axes: ['SOFT','opsz'] })
 
 const SITE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://balancedmeal.com'
 
@@ -75,10 +65,7 @@ const structuredData = {
       priceRange: '$$',
       servesCuisine: ['Healthy','American','Mediterranean','Asian Fusion'],
       address: { '@type': 'PostalAddress', addressLocality: 'Dallas', addressRegion: 'TX', addressCountry: 'US' },
-      areaServed: [
-        'Dallas','Plano','Frisco','McKinney','Allen','Irving','Richardson',
-        'Garland','Carrollton','The Colony','Lewisville','Prosper','Celina'
-      ].map(n => ({ '@type': 'City', name: n })),
+      areaServed: ['Dallas','Plano','Frisco','McKinney','Allen','Irving','Richardson','Garland','Carrollton','The Colony','Lewisville','Prosper','Celina'].map(n => ({ '@type': 'City', name: n })),
       aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '1200' },
       slogan: 'Right Fuel For The Body'
     },
@@ -95,7 +82,7 @@ const structuredData = {
         { '@type': 'Question', name: 'Do you deliver to my city in DFW?', acceptedAnswer: { '@type': 'Answer', text: 'We deliver free to 13 cities across Dallas-Fort Worth including Dallas, Plano, Frisco, McKinney, Allen, Irving, Richardson, Garland, Carrollton, The Colony, Lewisville, Prosper and Celina.' } },
         { '@type': 'Question', name: 'How fresh are the meals?', acceptedAnswer: { '@type': 'Answer', text: 'Every meal is cooked in our DFW kitchen and delivered within 24 hours of preparation. Never frozen. Refrigerate and enjoy within 5 days.' } },
         { '@type': 'Question', name: 'Can I pause or cancel my subscription?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Pause, skip a week, upgrade, or cancel any time directly from your dashboard — no phone calls, no hassle.' } },
-        { '@type': 'Question', name: 'Are your meals macro-friendly?', acceptedAnswer: { '@type': 'Answer', text: 'Every meal is portion-controlled with calories, protein, carbs, and fat listed on the card. Our menu is designed by dietitians for fat loss, maintenance, and muscle gain.' } },
+        { '@type': 'Question', name: 'Are your meals macro-friendly?', acceptedAnswer: { '@type': 'Answer', text: 'Every meal is portion-controlled with calories, protein, carbs, and fat listed on the card.' } },
         { '@type': 'Question', name: 'Do you use preservatives?', acceptedAnswer: { '@type': 'Answer', text: 'Never. We cook with whole, fresh ingredients and zero preservatives, artificial colors, or fillers.' } }
       ]
     }

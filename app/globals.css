@@ -55,6 +55,10 @@
     letter-spacing: -0.02em;
     font-variation-settings: 'SOFT' 100, 'opsz' 144;
   }
+  .font-brand {
+    font-family: var(--font-sora), var(--font-dm-sans), system-ui, sans-serif;
+    font-feature-settings: 'ss01' on, 'cv11' on;
+  }
 }
 
 @layer utilities {
