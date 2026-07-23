@@ -102,6 +102,48 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
+## v3 Redesign (Sweetgreen/Factor/Linear/Stripe grade)
+
+### What changed
+- **Architecture:** Landing split into modular sections under `/app/components/landing/landing.js`; `/app/app/page.js` is now a server component pre-fetching meals directly from MongoDB (removes 1 API round-trip, improves LCP).
+- **Hero:** Split layout with big serif headline in 3-line rhythm, gradient-text italic accent, floating polaroid-style food cards, animated count-up stats (customers, meals, cities, rating), 4-avatar social proof cluster + Google 5.0 badge + 3 trust chips.
+- **Nav:** Sticky glass pill navbar with active-section indicator (framer-motion `layoutId`), smooth scroll, mobile drawer.
+- **Menu cards:** New hover-reveal ingredient chips, favorite heart (localStorage persistent), price pill, macros grid, category filter chips.
+- **Why Us:** 7-card premium grid with hero tile (2-col span, olive-deep) — Chef Prepared, Real Ingredients, Weekly Delivery, High Protein, Custom Macros, Affordable, Nutritionist Approved.
+- **How It Works:** 3-step timeline w/ dotted connecting line, numbered mega-serif tabular numerals, icons in ring cards.
+- **Plans:** Weekly ↔ Monthly toggle with 8% savings copy, "Most Popular" featured tile in olive gradient with cream badge, 30-day guarantee row.
+- **FAQ:** Custom animated accordion with 8 SEO-optimized Q&A; matches JSON-LD FAQPage schema.
+- **Newsletter footer:** Email capture posts to `/api/waitlist`; social icons; 3-column link groups + contact.
+
+### Micro-interactions
+- `useCountUp` hook with IntersectionObserver + reduced-motion respect
+- Scroll-triggered `fadeUp` presets across every section
+- Menu card image zoom on hover + upward ingredient-tray reveal
+- Nav active-pill morphs between links via layoutId
+
+### SEO / A11y
+- `metadataBase` + full OpenGraph + Twitter Card + robots + canonical
+- **JSON-LD `@graph`**: Restaurant + Organization + FAQPage schemas in `<head>`
+- New `/app/sitemap.js` and `/app/robots.js` (auto-served at `/sitemap.xml` and `/robots.txt`)
+- Skip-to-main-content link, ARIA labels on nav/menu/tabs/dialog, semantic `<main>`, `<article>`, `<figure>`/`<blockquote>` for testimonials, `<header>`/`<footer>`
+- Focus-visible ring on skip link and inputs
+- All decorative images `alt=""` + `aria-hidden`; content images have descriptive alt
+
+### Performance
+- Server-side data fetch (RSC) for initial meals
+- `preconnect` + `dns-prefetch` for image CDNs
+- Font optimization via `next/font` with `display:swap` and font variables
+- `loading="lazy"` on all below-the-fold images
+- Reduced-motion honored via `useReducedMotion`
+- `revalidate = 60` ISR on home page
+
+test_result_v3:
+  frontend_landing_v3:
+    implemented: true
+    working: true
+    notes: "Complete premium redesign; verified across 1920/1024/390 viewports and all sections via screenshots. All CTAs open subscribe dialog / scroll properly. FAQ accordion + macro calc + nav pill + count-up + menu category filter all functional. No console errors captured. AI images preserved from prior seed."
+
+
 user_problem_statement: "Build BALANCED MEAL - a premium healthy meal subscription platform for Dallas-Fort Worth. Landing page, menu, subscription plans, macro calculator, admin dashboard with Excel upload + AI food image generation (Gemini 2.5 Flash Image / Nano Banana), and customer dashboard with magic-code email sign-in."
 
 backend:
