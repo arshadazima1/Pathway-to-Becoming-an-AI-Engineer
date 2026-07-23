@@ -35,8 +35,8 @@ function LoginScreen({ onLogin }) {
     <div className="min-h-screen flex items-center justify-center px-4" style={{background:'linear-gradient(135deg,#1f2919,#2a3b1e 50%,#3d5230)'}}>
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="inline-flex h-16 w-16 rounded-2xl items-center justify-center mb-4 shadow-2xl" style={{background:'#faf7ec'}}>
-            <BrandMark className="h-10 w-10" />
+          <div className="inline-flex h-16 w-16 rounded-2xl bg-cream-soft items-center justify-center mb-4 shadow-2xl">
+            <BrandMark className="h-11 w-11" />
           </div>
           <h1 className="font-serif text-3xl font-semibold text-white mb-1"><span className="italic">b</span>alanced <span className="italic">meal</span></h1>
           <p className="text-white/60 text-[10px] uppercase tracking-[0.28em]">Admin Console · DFW Operations</p>

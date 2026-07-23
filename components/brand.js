@@ -1,26 +1,40 @@
-// Balanced Meal wordmark: stylized lowercase "b" with an integrated leaf
-// Renders in current color (uses currentColor for the mark and text)
-export function BrandMark({ className = 'h-9 w-9', color }) {
+// Balanced Meal official brand mark (icon)
+// Uses the uploaded logo asset exactly as provided — no recolor / no filters / no crop.
+// Full lockup available via BrandFullLogo for footer / larger placements.
+
+export function BrandMark({ className = 'h-9 w-9' }) {
   return (
-    <svg viewBox="0 0 64 64" className={className} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <linearGradient id="bmLeaf" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#6f8a52" />
-          <stop offset="100%" stopColor="#3d5230" />
-        </linearGradient>
-      </defs>
-      {/* stem/bowl of b */}
-      <path d="M22 10v33.5a12 12 0 1 0 6-10.4" stroke={color || 'url(#bmLeaf)'} strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      {/* leaf growing from top of the stem */}
-      <path d="M22 12c6-6 14-5.5 20 1-6 6-14 5.5-20-1z" fill={color || 'url(#bmLeaf)'} />
-      <path d="M22 12c3 0 8 1 12 4" stroke="#faf7ec" strokeWidth="1.2" strokeLinecap="round" fill="none" opacity="0.7" />
-    </svg>
+    <img
+      src="/brand/balanced-meal-icon.png"
+      alt="Balanced Meal"
+      width={200}
+      height={200}
+      draggable={false}
+      className={`${className} object-contain select-none`}
+      loading="eager"
+      decoding="async"
+    />
+  )
+}
+
+export function BrandFullLogo({ className = 'h-16 w-auto' }) {
+  return (
+    <img
+      src="/brand/balanced-meal-full.png"
+      alt="Balanced Meal — Right Fuel For The Body"
+      width={512}
+      height={512}
+      draggable={false}
+      className={`${className} object-contain select-none`}
+      loading="eager"
+      decoding="async"
+    />
   )
 }
 
 export function BrandLogo({ variant = 'dark', size = 'md', tagline = false, className = '' }) {
   const isDark = variant === 'dark'
-  const markSize = size === 'lg' ? 'h-11 w-11' : size === 'sm' ? 'h-7 w-7' : 'h-9 w-9'
+  const markSize = size === 'lg' ? 'h-12 w-12' : size === 'sm' ? 'h-8 w-8' : 'h-10 w-10'
   return (
     <div className={`flex items-center gap-2.5 ${className}`}>
       <BrandMark className={markSize} />

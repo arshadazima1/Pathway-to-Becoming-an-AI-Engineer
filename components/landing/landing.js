@@ -154,7 +154,7 @@ function Navbar({ onCTA }) {
       <div className="container">
         <div className={`flex items-center justify-between rounded-full transition-all duration-300 ${scrolled ? 'glass shadow-[0_10px_40px_-15px_rgba(31,41,25,0.25)] px-4 md:px-5 h-14' : 'px-4 md:px-5 h-16'}`}>
           <a href="#top" aria-label="Balanced Meal home" className="flex items-center gap-2.5 shrink-0">
-            <BrandMark className="h-9 w-9" />
+            <BrandMark className="h-10 w-10" />
             <div className="leading-none hidden sm:block">
               <div className="font-serif text-lg font-semibold tracking-tight text-olive-deep"><span className="italic">b</span>alanced <span className="italic">meal</span></div>
               <div className="text-[8.5px] uppercase tracking-[0.28em] text-olive/70 mt-0.5">Right Fuel For The Body</div>
@@ -922,7 +922,9 @@ function Footer() {
         <div className="grid md:grid-cols-12 gap-10 mb-12">
           <div className="md:col-span-5">
             <div className="flex items-center gap-2.5 mb-4">
-              <BrandMark className="h-10 w-10" />
+              <div className="h-11 w-11 rounded-xl bg-cream-soft flex items-center justify-center shrink-0">
+                <BrandMark className="h-8 w-8" />
+              </div>
               <div className="leading-none">
                 <div className="font-serif text-xl font-semibold text-cream"><span className="italic">b</span>alanced <span className="italic">meal</span></div>
                 <div className="text-[9px] uppercase tracking-[0.28em] text-cream/60 mt-1">Right Fuel For The Body</div>

@@ -39,7 +39,14 @@ export const metadata = {
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
   category: 'food',
-  icons: { icon: '/favicon.ico' }
+  icons: {
+    icon: [
+      { url: '/brand/balanced-meal-icon.png', type: 'image/png' },
+      { url: '/favicon.png', type: 'image/png', sizes: '512x512' }
+    ],
+    shortcut: '/favicon.png',
+    apple: '/brand/balanced-meal-icon.png'
+  }
 }
 
 export const viewport = {
