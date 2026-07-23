@@ -153,11 +153,11 @@ function Navbar({ onCTA }) {
     <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? 'py-2' : 'py-3'}`}>
       <div className="container">
         <div className={`flex items-center justify-between rounded-full transition-all duration-300 ${scrolled ? 'glass shadow-[0_10px_40px_-15px_rgba(31,41,25,0.25)] px-4 md:px-5 h-14' : 'px-4 md:px-5 h-16'}`}>
-          <a href="#top" aria-label="Balanced Meal home" className="flex items-center gap-2.5 shrink-0">
-            <BrandMark className="h-10 w-10" />
+          <a href="#top" aria-label="Balanced Meal home" className="flex items-center gap-3 shrink-0">
+            <BrandMark className="h-11 w-11" />
             <div className="leading-none hidden sm:block">
-              <div className="font-serif text-lg font-semibold tracking-tight text-olive-deep"><span className="italic">b</span>alanced <span className="italic">meal</span></div>
-              <div className="text-[8.5px] uppercase tracking-[0.28em] text-olive/70 mt-0.5">Right Fuel For The Body</div>
+              <div className="font-serif text-xl font-semibold tracking-tight text-olive-deep"><span className="italic">b</span>alanced <span className="italic">meal</span></div>
+              <div className="text-[8.5px] uppercase tracking-[0.28em] text-olive/70 mt-1 font-medium">Right Fuel For The Body</div>
             </div>
           </a>
           <nav className="hidden lg:flex items-center gap-1 text-sm font-medium" aria-label="Main navigation">
@@ -921,13 +921,13 @@ function Footer() {
       <div className="container">
         <div className="grid md:grid-cols-12 gap-10 mb-12">
           <div className="md:col-span-5">
-            <div className="flex items-center gap-2.5 mb-4">
-              <div className="h-11 w-11 rounded-xl bg-cream-soft flex items-center justify-center shrink-0">
-                <BrandMark className="h-8 w-8" />
+            <div className="flex items-center gap-3 mb-4">
+              <div className="h-14 w-14 rounded-2xl bg-cream-soft flex items-center justify-center shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.15)]">
+                <BrandMark className="h-11 w-11" />
               </div>
               <div className="leading-none">
                 <div className="font-serif text-xl font-semibold text-cream"><span className="italic">b</span>alanced <span className="italic">meal</span></div>
-                <div className="text-[9px] uppercase tracking-[0.28em] text-cream/60 mt-1">Right Fuel For The Body</div>
+                <div className="text-[9px] uppercase tracking-[0.28em] text-cream/60 mt-1.5 font-medium">Right Fuel For The Body</div>
               </div>
             </div>
             <p className="text-sm max-w-md leading-relaxed text-white/70">Chef-crafted, macro-balanced meals delivered fresh across Dallas-Fort Worth. Real ingredients. Real cooking. Right on time.</p>
