@@ -64,7 +64,7 @@ function Nav({ onCTA }) {
           <a href="#delivery" className="hover:text-primary transition">Delivery</a>
         </nav>
         <div className="hidden lg:flex items-center gap-3">
-          <Button variant="ghost" className="font-medium" onClick={() => document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' })}>Sign in</Button>
+          <a href="/dashboard" className="text-sm font-medium hover:text-primary transition">Sign in</a>
           <Button onClick={onCTA} className="bg-foreground hover:bg-foreground/90 text-background rounded-full px-5 shadow-lg">
             Subscribe Now <ArrowRight className="ml-1 h-4 w-4" />
           </Button>
@@ -82,6 +82,7 @@ function Nav({ onCTA }) {
               <a onClick={() => setOpen(false)} href="#how">How it Works</a>
               <a onClick={() => setOpen(false)} href="#calculator">Macro Calculator</a>
               <a onClick={() => setOpen(false)} href="#delivery">Delivery</a>
+              <a onClick={() => setOpen(false)} href="/dashboard" className="text-primary">My Account →</a>
               <Button onClick={() => { setOpen(false); onCTA(); }} className="bg-foreground text-background rounded-full mt-2">Subscribe Now</Button>
             </div>
           </motion.div>

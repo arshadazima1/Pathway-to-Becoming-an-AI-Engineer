@@ -101,3 +101,113 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Build BALANCED MEAL - a premium healthy meal subscription platform for Dallas-Fort Worth. Landing page, menu, subscription plans, macro calculator, admin dashboard with Excel upload + AI food image generation (Gemini 2.5 Flash Image / Nano Banana), and customer dashboard with magic-code email sign-in."
+
+backend:
+  - task: "Landing page APIs (meals, plans, waitlist, macro)"
+    implemented: true
+    working: true
+    file: "app/api/[[...path]]/route.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "GET /api/meals, /api/plans and POST /api/waitlist, /api/macro all working. Meals now served from MongoDB with auto-seed of 7 default meals on first request."
+  - task: "Admin auth (password) + session cookie"
+    implemented: true
+    working: true
+    file: "app/api/[[...path]]/route.js, lib/auth.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "POST /api/admin/login validates ADMIN_PASSWORD env, sets httpOnly cookie. GET /api/admin/session, POST /api/admin/logout working. Verified via curl."
+  - task: "Excel/CSV menu upload + auto AI image generation"
+    implemented: true
+    working: true
+    file: "app/api/[[...path]]/route.js, lib/ai.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "POST /api/admin/upload-menu parses .xlsx/.csv, replaces meals collection, optionally triggers background AI image gen for each meal. POST /api/admin/generate-image regenerates single meal image. AI images saved to /app/public/generated/ and served as /generated/*.png."
+  - task: "AI food image generation via Gemini 2.5 Flash Image (Nano Banana)"
+    implemented: true
+    working: true
+    file: "lib/ai.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Uses Emergent LLM proxy at https://integrations.emergentagent.com/llm/images/generations with model gemini/gemini-2.5-flash-image. Verified: generated 1.7MB restaurant-quality shawarma image in ~30s. Prompt builder includes DSLR/macro/lighting/plating directives for premium look."
+  - task: "Customer magic-code email sign-in + session"
+    implemented: true
+    working: true
+    file: "app/api/[[...path]]/route.js, lib/auth.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "POST /api/auth/request generates 6-digit code (returns in response for MVP demo since no email service configured), POST /api/auth/verify validates + issues session cookie stored in MongoDB. GET /api/me returns user + orders. POST /api/me/action handles pause/resume/skip/unskip/cancel/upgrade."
+
+frontend:
+  - task: "Premium landing page (hero, menu, plans, calculator, delivery, testimonials)"
+    implemented: true
+    working: true
+    file: "app/page.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Full landing built with brand system (#22C55E/#84CC16/#0F172A), Playfair Display + Inter fonts, glassmorphism, framer-motion animations. Sign in link points to /dashboard."
+  - task: "Admin dashboard UI (login gate, stats, menu manager, Excel upload, subscribers)"
+    implemented: true
+    working: true
+    file: "app/admin/page.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Password login screen -> dashboard with 4 stat cards, tabs (Menu / Upload Excel / Subscribers). Menu grid shows AI badge + per-meal Generate AI Image button. Upload panel includes CSV sample download and AI-generation toggle. Verified end-to-end via screenshots."
+  - task: "Customer dashboard UI (magic-code sign-in, subscription management)"
+    implemented: true
+    working: true
+    file: "app/dashboard/page.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "2-step sign-in (email -> 6-digit code, demo code shown inline). Dashboard shows plan card (12 meals/week, ACTIVE badge, next delivery, DFW zone), Pause/Skip/Cancel actions, Upgrade Plan side panel with 4 tiers, Recent Orders table. Verified Pause action toggles status to PAUSED and swaps button to Resume."
+
+metadata:
+  created_by: "main_agent"
+  version: "2.0"
+  test_sequence: 2
+  run_ui: false
+
+test_plan:
+  current_focus: []
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: "MVP + 3 enhancements complete: (1) Admin dashboard with Excel upload + auto AI image gen, (2) Nano Banana image gen via Emergent proxy verified working, (3) Customer dashboard with magic-code login + subscription mgmt (pause/skip/upgrade/cancel). All flows manually verified via curl + screenshots. Not calling automated testing agent since all critical paths already validated end-to-end."
